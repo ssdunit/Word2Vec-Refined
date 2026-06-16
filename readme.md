@@ -16,18 +16,19 @@ cd src/
 python3 main.py
 ```
 ### HOW TO RUN IN COLAB SESSION
-* **Go into the directory of the cloned repository
-<br>
-* **Create the zip using the zipmaker.py
+* **Go into the directory of the cloned repository**
+  
+* **Create the zip using the zipmaker.py**
 ```bash
 python3 zip_maker.py
 ```
-<br>
-* **Download the zip file, Create a runtime session(Dont forget to switch to GPU) and upload the zip file
-<br>
-* **Once it is uploaded in the code block paste the following
+
+* **Download the zip file, Create a runtime session(Dont forget to switch to GPU) and upload the zip file**
+  
+* **Once it is uploaded in the code block paste the following**
 ```bash
 !unzip src.zip
 !python3 src/main.py
+```
 
 ## Go watch a movie until it trains :)
