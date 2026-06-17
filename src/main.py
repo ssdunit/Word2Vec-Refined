@@ -13,13 +13,14 @@ VOCAB_SIZE = 30000
 EMBED_DIM = 300
 BATCH_SIZE = 2048
 EPOCHS = 3
+THRESHOLD = 1e-3
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 #Preparing data
 print("Preparing Data")
-data,w2i,i2w = build_vocabulary(VOCAB_SIZE)
+data,w2i,i2w = build_vocabulary(VOCAB_SIZE,threshold=THRESHOLD)
 dataset = SkipGramDataset(data,max_window_size=5)
 dataloader = DataLoader(dataset,batch_size=BATCH_SIZE,shuffle=True)
 print("Initialising Skip-gram model")
@@ -45,10 +46,10 @@ if os.path.exists(MODEL_PATH):
             if(word_a=="quit"): break
             word_b = input("Enter word_b: ")
             word_c = input("Enter word_c: ")
-            word_a.split().lower()
-            word_b.split().lower()
-            word_c.split().lower()
-            test_semantic_analogy(word_a, word_b, word_c, model, w2i, i2w)
+            word_a.strip().lower()
+            word_b.strip().lower()
+            word_c.strip().lower()
+            test_semantic_analogy(word_a, word_b, word_c, model, w2i, i2w, device)
         sys.quit(0)
     elif(choice=='t'):
         print("Choose to train ALL THE BEST TO YOUR GPU OR CPU GNG:)")
@@ -76,12 +77,12 @@ if(choicee=='y'):
     print("\nANALOGY FINDER: ")
     Load_model(MODEL_PATH)
     while True:
-            word_a = input("Enter word_a: ")
+            word_a = input("Enter word_a (Enter quit to quit): ")
             word_b = input("Enter word_b: ")
             word_c = input("Enter word_c: ")
-            word_a.split().lower()
-            word_b.split().lower()
-            word_c.split().lower()
+            word_a.strip().lower()
+            word_b.strip().lower()
+            word_c.strip().lower()
             if(word_a=='quit'):
                 break
-            test_semantic_analogy(word_a, word_b, word_c, model, w2i, i2w)
+            test_semantic_analogy(word_a, word_b, word_c, model, w2i, i2w,device)
