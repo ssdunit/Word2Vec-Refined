@@ -31,4 +31,9 @@ python3 zip_maker.py
 !python3 src/main.py
 ```
 
+* **If it is already unzipped**
+```bash
+!python3 src/main.py
+```
+
 ## Go watch a movie until it trains :)
