@@ -4,6 +4,7 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 import torch
+import time
 
 #model
 class SkipGram(nn.Module):
@@ -31,8 +32,10 @@ class SkipGram(nn.Module):
 def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3,num_neg_samples =5):
     #losss = nn.NLLLoss()
     optimizer = optim.Adam(model.parameters(),lr=0.001)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     model.train()
     for epoch in range(epochs):
+        start_time = time.time()
         total_loss=0
         progress_bar = tqdm(dataloader,desc=f"Epoch {epoch+1}/{epochs}",mininterval=2.0)
         for target,context in progress_bar:
@@ -46,9 +49,19 @@ def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3
             optimizer.step()
             total_loss += loss.item()
             progress_bar.set_postfix({"Loss":f"{loss.item():.4f}"})
-
+        scheduler.step
+        end_time = time.time()
+        elapsed_time = end_time-start_time
+        hrs,rem = divmod(elapsed_time,3600)
+        mins,secs = divmod(rem,60)
         print(f"Epoch {epoch+1}/{epochs}|Loss: {total_loss/len(dataloader):.4f}")
         checkpoint_path = f"checkpoints/model_epoch{epoch+1}.pt"
         torch.save({'epoch':epoch+1,'embed_dim':embed_size,'vocab_size':vocab_size,'w2i':w2i,'i2w':i2w,'model_state_dict':model.state_dict()},checkpoint_path)
+        current_lr = scheduler.get_last_lr()[0]
+        epoch_summary = f"End of Epoch {epoch+1}/{epochs} | Average Loss: {total_loss / len(dataloader):.4f} | Time: {int(hrs)}h {int(mins)}m {int(secs)}s | LR: {current_lr:.5f}"
+        print(f"\n{epoch_summary}")
+        
+        with open("results/training_log.txt", "a") as log_file:
+            log_file.write(epoch_summary + "\n")
     return model
         
