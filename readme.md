@@ -1,15 +1,15 @@
 ### How to Run
 * **Go into the directory of the cloned repository**
-* **Create a virtual environment and Install the required libraries**
+* **Create a virtual environment**
 ```bash
 python -m venv .venv
-pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-pip3 install requirements.txt
 ```
-* **Go within the directory and activate the Venv**
+* **Go within the directory and activate the Venv then install the required libraries**
 ```bash
 cd src/
 .venv/bin/activate
+pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+pip3 install requirements.txt
 ```
 * **Run main.py**
 ```bash
