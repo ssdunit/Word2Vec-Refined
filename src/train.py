@@ -10,27 +10,38 @@ class SkipGram(nn.Module):
     def __init__(self, vocab_size, embed_dim):
         super(SkipGram,self).__init__()
         #Projection layer
-        self.embeddings = nn.Embedding(vocab_size,embed_dim)
-        #Log linear function
-        self.linear = nn.Linear(embed_dim,vocab_size)
+        self.target_embeddings = nn.Embedding(vocab_size,embed_dim)
+        self.context_embeddings = nn.Embedding(vocab_size,embed_dim)
+        init_range = 0.5/embed_dim
+        self.target_embeddings.weight.data.uniform_(-init_range,init_range)
+        self.context_embeddings.weight.data.uniform_(0,0)
 
-    def forward(self,target_word):
-        embeds = self.embeddings(target_word)
-        out = self.linear(embeds)
-        return f.log_softmax(out, dim=1)
+    def forward(self,target,context,negative_words):
+        v_target = self.target_embeddings(target)
+        v_context = self.context_embeddings(context)
+        v_neg = self.context_embeddings(negative_words)
+        pos_sum = torch.sum(v_target*v_context,dim=1)
+        pos_loss = -f.logsigmoid(pos_sum)
+        neg_sum = torch.bmm(v_neg,v_target.unsqueeze(2)).squeeze(2)
+        neg_loss = -torch.sum(f.logsigmoid(-neg_sum),dim=1)
+        #embeds = self.embeddings(target_word)
+        #out = self.linear(embeds)
+        return (pos_loss+neg_loss).mean()
     
-def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3):
-    losss = nn.NLLLoss()
-    optimizer = optim.Adagrad(model.parameters(),lr=0.025)
+def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3,num_neg_samples =5):
+    #losss = nn.NLLLoss()
+    optimizer = optim.Adam(model.parameters(),lr=0.001)
     model.train()
     for epoch in range(epochs):
         total_loss=0
         progress_bar = tqdm(dataloader,desc=f"Epoch {epoch+1}/{epochs}",mininterval=2.0)
         for target,context in progress_bar:
             target,context = target.to(device),context.to(device)
+            batch_size = target.size(0)
+            negative_words = torch.randint(0,vocab_size,(batch_size,num_neg_samples)).to(device)
             optimizer.zero_grad()
-            log_probs = model(target)
-            loss = losss(log_probs,context)
+           # log_probs = model(target)
+            loss = model(target,context,negative_words)
             loss.backward()
             optimizer.step()
             total_loss += loss.item()
