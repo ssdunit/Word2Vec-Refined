@@ -19,7 +19,17 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 os.makedirs("results",exist_ok=True)
-
+os.makedirs("checkpoints",exist_ok=True)
+#Preparing data
+print("Preparing Data")
+data,w2i,i2w = build_vocabulary(VOCAB_SIZE,threshold=THRESHOLD)
+dataset = SkipGramDataset(data,max_window_size=5)
+dataloader = DataLoader(dataset,batch_size=BATCH_SIZE,shuffle=True)
+print("Initialising Skip-gram model")
+#Initialize Model
+model = SkipGram(VOCAB_SIZE,EMBED_DIM)
+model = model.to(device)
+print("Training model")
 with open("results/training_log.txt", "w") as log_file:
         log_file.write("Word2Vec SGNS Training Log \n")
         log_file.write(f"Vocab Size: {VOCAB_SIZE} | Embed Dim: {EMBED_DIM} | Batch: {BATCH_SIZE}\n")
@@ -53,17 +63,7 @@ if os.path.exists(MODEL_PATH):
     else:
         print("Wrong choice automatically choosing to train")
 
-os.makedirs("checkpoints",exist_ok=True)
-#Preparing data
-print("Preparing Data")
-data,w2i,i2w = build_vocabulary(VOCAB_SIZE,threshold=THRESHOLD)
-dataset = SkipGramDataset(data,max_window_size=5)
-dataloader = DataLoader(dataset,batch_size=BATCH_SIZE,shuffle=True)
-print("Initialising Skip-gram model")
-#Initialize Model
-model = SkipGram(VOCAB_SIZE,EMBED_DIM)
-model = model.to(device)
-print("Training model")
+
 #TRAINING MODEL
 trained_model = TrainSkipGram(model=model,dataloader=dataloader,vocab_size=VOCAB_SIZE,embed_size=EMBED_DIM,w2i=w2i,i2w=i2w,device=device,epochs=EPOCHS)
 print("Training complete!")
