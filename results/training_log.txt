@@ -1,2 +1,2 @@
 Word2Vec SGNS Training Log 
-Vocab Size: 30000 | Embed Dim: 300 | Batch: 2048
+Vocab Size: 30000 | Embed Dim: 600 | Batch: 2048

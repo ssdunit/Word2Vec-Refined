@@ -7,7 +7,6 @@ import math
 
 def build_vocabulary(vocab_size=30000,threshold = 1e-3):
 
-    """
     #wikitext103
     print("Downloading wiki-103 from hugging face...")
     dataset = load_dataset("Salesforce/wikitext","wikitext-103-raw-v1")
@@ -18,15 +17,15 @@ def build_vocabulary(vocab_size=30000,threshold = 1e-3):
     print("Downloading text8 from hugging face")
     dataset = load_dataset("afmck/text8")
     text = dataset['train']['text'][0]
-
     words = text.split()
+    """
     words_count = Counter(words)
     total_words_count = len(words)
     top_words = words_count.most_common(vocab_size)
     
-
     w_to_idx = {word: i for i,(word,count) in enumerate(top_words)}
     idx_to_w = {i: word for word, i in w_to_idx.items()}
+
     #Mikolov Subsampling
     keep_probs = {}
     for word,count in top_words:

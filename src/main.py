@@ -10,7 +10,7 @@ import sys
 
 #FILE_PATH = "src/text8.txt"
 VOCAB_SIZE = 30000
-EMBED_DIM = 600
+EMBED_DIM = 300 
 BATCH_SIZE = 2048
 EPOCHS = 3
 THRESHOLD = 1e-3
