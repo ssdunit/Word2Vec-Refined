@@ -1,0 +1,5 @@
+Word2Vec SGNS Training Log 
+Vocab Size: 30000 | Embed Dim: 600 | Batch: 2048
+End of Epoch 1/3 | Average Loss: 1.5555 | Time: 0h 6m 28s
+End of Epoch 2/3 | Average Loss: 1.3816 | Time: 0h 8m 30s
+End of Epoch 3/3 | Average Loss: 1.3304 | Time: 0h 9m 18s
