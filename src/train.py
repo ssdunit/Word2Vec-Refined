@@ -29,10 +29,10 @@ class SkipGram(nn.Module):
         #out = self.linear(embeds)
         return (pos_loss+neg_loss).mean()
     
-def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3,num_neg_samples =5):
+def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3,num_neg_samples =5,overwrite=False):
     #losss = nn.NLLLoss()
     optimizer = optim.Adam(model.parameters(),lr=0.001)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
+    #scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     model.train()
     for epoch in range(epochs):
         start_time = time.time()
@@ -49,7 +49,7 @@ def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3
             optimizer.step()
             total_loss += loss.item()
             progress_bar.set_postfix({"Loss":f"{loss.item():.4f}"})
-        scheduler.step
+        #scheduler.step()
         end_time = time.time()
         elapsed_time = end_time-start_time
         hrs,rem = divmod(elapsed_time,3600)
@@ -57,11 +57,11 @@ def TrainSkipGram(model,dataloader,device,vocab_size,embed_size,w2i,i2w,epochs=3
         print(f"Epoch {epoch+1}/{epochs}|Loss: {total_loss/len(dataloader):.4f}")
         checkpoint_path = f"checkpoints/model_epoch{epoch+1}.pt"
         torch.save({'epoch':epoch+1,'embed_dim':embed_size,'vocab_size':vocab_size,'w2i':w2i,'i2w':i2w,'model_state_dict':model.state_dict()},checkpoint_path)
-        current_lr = scheduler.get_last_lr()[0]
-        epoch_summary = f"End of Epoch {epoch+1}/{epochs} | Average Loss: {total_loss / len(dataloader):.4f} | Time: {int(hrs)}h {int(mins)}m {int(secs)}s | LR: {current_lr:.5f}"
+        #current_lr = scheduler.get_last_lr()[0]
+        epoch_summary = f"End of Epoch {epoch+1}/{epochs} | Average Loss: {total_loss / len(dataloader):.4f} | Time: {int(hrs)}h {int(mins)}m {int(secs)}s"
         print(f"\n{epoch_summary}")
-        
-        with open("results/training_log.txt", "a") as log_file:
+        log_mode = "a" if (overwrite and epoch==0) else "a"
+        with open("results/training_log.txt", log_mode) as log_file:
             log_file.write(epoch_summary + "\n")
     return model
         
