@@ -10,7 +10,7 @@ import sys
 
 #FILE_PATH = "src/text8.txt"
 VOCAB_SIZE = 30000
-EMBED_DIM = 300 
+EMBED_DIM = 300
 BATCH_SIZE = 2048
 EPOCHS = 3
 THRESHOLD = 1e-3
@@ -58,9 +58,9 @@ else:
 QUESTION = input("Do you want to load your own model or DEFAULT MODEL(1/2)")
 if(QUESTION=="1"):
     LOAD_MODEL_PATH = input("Enter file name")
-    MODEL_PATH= LOAD_MODEL_PATH
+    MODEL_PATH= f"Saved_Models/{LOAD_MODEL_PATH}"
 else:
-    MODEL_PATH = "FINAL_MODEL.pt"
+    MODEL_PATH = "Saved_Models/FINAL_MODEL.pt"
 
 def Load_model(MODEL_PATH):
     checkpoint = torch.load(MODEL_PATH,map_location=device,weights_only=False)
@@ -102,9 +102,9 @@ final_checkpoint = {
 QUESTION = input("Do you want to save your own model name or DEFAULT MODEL name(1/2)")
 if(QUESTION=="1"):
     LOAD_MODEL_PATH = input("Enter file name")
-    SAVED_MODEL = LOAD_MODEL_PATH
+    SAVED_MODEL = f"Saved_Models/{LOAD_MODEL_PATH}"
 else:
-    SAVED_MODEL = "FINAL_MODEL.pt"
+    SAVED_MODEL = "Saved_Models/FINAL_MODEL.pt"
 
 if os.path.isfile(SAVED_MODEL):
     overwrite_model = input("SAVED MODEL FOUND! Do you want to overwrite it or do you want to save it by other name?(1/2)").strip().lower()
