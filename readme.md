@@ -35,5 +35,3 @@ python3 zip_maker.py
 ```bash
 !python3 src/main.py
 ```
-
-## Go watch a movie until it trains :)
