@@ -5,21 +5,21 @@ import random
 from datasets import load_dataset
 import math
 
-def build_vocabulary(vocab_size=30000,threshold = 1e-3):
+def build_vocabulary(dataset_choice,vocab_size=30000,threshold = 1e-3):
 
-    """
-    #wikitext103
-    print("Downloading wiki-103 from hugging face...")
-    dataset = load_dataset("Salesforce/wikitext","wikitext-103-raw-v1")
-    text = " ".join(dataset['train']['text'])
-    words = text.split()
-    """
-    
-    #text8
-    print("Downloading text8 from hugging face")
-    dataset = load_dataset("afmck/text8")
-    text = dataset['train']['text'][0]
-    words = text.split()
+    if dataset_choice=="1":
+        #wikitext103
+        print("Downloading wiki-103 from hugging face...")
+        dataset = load_dataset("Salesforce/wikitext","wikitext-103-raw-v1")
+        text = " ".join(dataset['train']['text'])
+        words = text.split()
+    else:
+        #text8
+        print("Downloading text8 from hugging face")
+        dataset = load_dataset("afmck/text8")
+        text = dataset['train']['text'][0]
+        words = text.split()
+
     words_count = Counter(words)
     total_words_count = len(words)
     top_words = words_count.most_common(vocab_size)
