@@ -21,9 +21,11 @@ print(f"Using device: {device}")
 os.makedirs("results",exist_ok=True)
 os.makedirs("checkpoints",exist_ok=True)
 
+dataset_choice = input("Choose Dataset preference 1.Wiki-103, 2.Text8 : ").strip()
+
 #Preparing data
 print("Preparing Data")
-data,w2i,i2w = build_vocabulary(VOCAB_SIZE,threshold=THRESHOLD)
+data,w2i,i2w = build_vocabulary(dataset_choice,VOCAB_SIZE,threshold=THRESHOLD)
 dataset = SkipGramDataset(data,max_window_size=5)
 dataloader = DataLoader(dataset,batch_size=BATCH_SIZE,shuffle=True)
 print("Initialising Skip-gram model")
@@ -35,7 +37,7 @@ model = model.to(device)
 TRAINING_LOG = "results/training_log.txt"
 overwrite = True
 if os.path.isfile(TRAINING_LOG):
-    training_log_choice = input("Do you want to overwrite the existing training log? (Y/N)").strip().lower()
+    training_log_choice = input("Do you want to overwrite the existing training log? (Y/N): ").strip().lower()
     if(training_log_choice=="y"):
         with open("results/training_log.txt", "w") as log_file:
             log_file.write("Word2Vec SGNS Training Log \n")
@@ -55,9 +57,9 @@ else:
         log_file.write(f"Vocab Size: {VOCAB_SIZE} | Embed Dim: {EMBED_DIM} | Batch: {BATCH_SIZE}\n")
         overwrite = True
       
-QUESTION = input("Do you want to load your own model or DEFAULT MODEL(1/2)")
+QUESTION = input("Do you want to load your own model or DEFAULT MODEL(1/2): ")
 if(QUESTION=="1"):
-    LOAD_MODEL_PATH = input("Enter file name")
+    LOAD_MODEL_PATH = input("Enter file name: ")
     MODEL_PATH= f"Saved_Models/{LOAD_MODEL_PATH}"
 else:
     MODEL_PATH = "Saved_Models/FINAL_MODEL.pt"
@@ -99,19 +101,21 @@ final_checkpoint = {
     'model_state_dict':trained_model.state_dict()
 }
 
-QUESTION = input("Do you want to save your own model name or DEFAULT MODEL name(1/2)")
+os.makedirs("Saved_Models",exist_ok=True)
+
+QUESTION = input("Do you want to save your own model name or DEFAULT MODEL name(1/2): ")
 if(QUESTION=="1"):
-    LOAD_MODEL_PATH = input("Enter file name")
+    LOAD_MODEL_PATH = input("Enter file name: ")
     SAVED_MODEL = f"Saved_Models/{LOAD_MODEL_PATH}"
 else:
     SAVED_MODEL = "Saved_Models/FINAL_MODEL.pt"
 
 if os.path.isfile(SAVED_MODEL):
-    overwrite_model = input("SAVED MODEL FOUND! Do you want to overwrite it or do you want to save it by other name?(1/2)").strip().lower()
+    overwrite_model = input("SAVED MODEL FOUND! Do you want to overwrite it or do you want to save it by other name?(1/2): ").strip().lower()
     if(overwrite_model=="1"):
         torch.save(final_checkpoint,SAVED_MODEL)
     elif overwrite_model=="2":
-        NEW_NAME_MODEL = input("Enter the name of your trained model")
+        NEW_NAME_MODEL = input("Enter the name of your trained model: ")
         SAVED_MODEL = NEW_NAME_MODEL
         torch.save(final_checkpoint,SAVED_MODEL)
 
@@ -119,7 +123,7 @@ torch.save(final_checkpoint,SAVED_MODEL)
 print("Saved model successfully")
 
 print("Do you want to test it?")
-choicee = input("Enter Y/N:").strip().lower()
+choicee = input("Enter Y/N: ").strip().lower()
 if(choicee=="y"):
     print("\nANALOGY FINDER: ")
     Load_model(SAVED_MODEL)
@@ -128,5 +132,5 @@ if(choicee=="y"):
             word_b = input("Enter word_b: ").strip().lower()
             word_c = input("Enter word_c: ").strip().lower()
             if(word_a=='quit'):
-                break
+                sys.quit(0)
             test_semantic_analogy(word_a, word_b, word_c, model, w2i, i2w,device)
