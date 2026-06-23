@@ -11,7 +11,7 @@ def build_vocabulary(dataset_choice,vocab_size=30000,threshold = 1e-3):
         #wikitext103
         print("Downloading wiki-103 from hugging face...")
         dataset = load_dataset("Salesforce/wikitext","wikitext-103-raw-v1")
-        text = " ".join(dataset['train']['text'])
+        text = " ".join(dataset['train']['text']).lower()
         words = text.split()
     else:
         #text8
