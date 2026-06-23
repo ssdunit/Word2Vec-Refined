@@ -3,3 +3,4 @@ src/__pycache__
 checkpoints
 src.zip
 .gitattributes
+results/training_log.txt
