@@ -1,0 +1,7 @@
+.venv
+src/__pycache__
+checkpoints
+src.zip
+.gitattributes
+results/training_log.txt"Saved_Models/" 
+"Saved_Models/" 
