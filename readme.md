@@ -69,9 +69,12 @@ To visualize vector arithmetic without PCA distortion across unrelated axes, lea
 </p>
 
 ### 2. Global Linear Structure (PCA) vs. Local Neighborhoods (t-SNE)
-Side-by-side projection of 41 probe words across four semantic and syntactic categories (*Countries & Capitals*, *Royalty & Family*, *Verb Tenses*, and *Science & Computing*):
+Projection of 41 probe words across four semantic and syntactic categories (*Countries & Capitals*, *Royalty & Family*, *Verb Tenses*, and *Science & Computing*):
 
-![Semantic and Syntactic Embedding Clusters](results/embedding_clusters.png)
+<p align="center">
+  <img src="results/clusters_pca.png" width="650" alt="2D PCA Semantic and Syntactic Clusters"><br>
+  <img src="results/clusters_tsne.png" width="650" alt="2D t-SNE Semantic and Syntactic Clusters">
+</p>
 
 ---
 
